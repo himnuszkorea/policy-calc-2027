@@ -150,10 +150,10 @@
       if (type === 'localSme') {
         contributionRate = YS.r2027.localSme; typeName = '지방 중소기업 우대';
         reason = '지방(비수도권) 중소기업 재직 청년 트랙 — 납입액의 25%(월 최대 12.5만원). 소재지·재직 확인 방법은 2027년 모집공고에서 확정됩니다.';
-      } else if (type === 'sme' && salary <= YS.smeIncomeCap && householdPct !== null && householdPct <= smeCap + 1e-9) {
+      } else if (type === 'sme' && salary > 0 && salary <= YS.smeIncomeCap && householdPct !== null && householdPct <= smeCap + 1e-9) {
         contributionRate = prefRate; typeName = '우대형';
         reason = '중소기업 재직자 우대형(총급여 3,600만원 이하·가구 중위 ' + pctText(smeCap) + ' 이하) — 2027년 기여금 15%';
-      } else if (type === 'smallBiz' && revenue <= YS.smallBizPreferredRevenueCap && householdPct !== null && householdPct <= smeCap + 1e-9) {
+      } else if (type === 'smallBiz' && revenue > 0 && revenue <= YS.smallBizPreferredRevenueCap && householdPct !== null && householdPct <= smeCap + 1e-9) {
         contributionRate = prefRate; typeName = '우대형';
         reason = '소상공인 우대형(연매출 1억원 이하·가구 중위 ' + pctText(smeCap) + ' 이하) — 2027년 기여금 15%';
       } else if (type === 'smeNew' && salary <= YS.contributionIncomeCap && householdPct !== null && householdPct <= houseCap + 1e-9) {
@@ -168,10 +168,10 @@
       typeName = '가입 대상 아님';
       reason = !incomeOk ? '개인 소득·매출 요건을 충족하지 않습니다.'
         : '가구 소득이 기준 중위소득 ' + pctText(houseCap) + '을 넘습니다.';
-    } else if (type === 'sme' && salary <= YS.smeIncomeCap && householdPct !== null && householdPct <= smeCap + 1e-9) {
+    } else if (type === 'sme' && salary > 0 && salary <= YS.smeIncomeCap && householdPct !== null && householdPct <= smeCap + 1e-9) {
       contributionRate = 12; typeName = '우대형';
       reason = '중소기업 재직자 우대형(총급여 3,600만원 이하·가구 중위 ' + pctText(smeCap) + ' 이하)';
-    } else if (type === 'smallBiz' && revenue <= YS.smallBizPreferredRevenueCap && householdPct !== null && householdPct <= smeCap + 1e-9) {
+    } else if (type === 'smallBiz' && revenue > 0 && revenue <= YS.smallBizPreferredRevenueCap && householdPct !== null && householdPct <= smeCap + 1e-9) {
       contributionRate = 12; typeName = '우대형';
       reason = '소상공인 우대형(연매출 1억원 이하·가구 중위 ' + pctText(smeCap) + ' 이하)';
     } else if (type === 'smeNew' && salary <= YS.contributionIncomeCap && householdPct !== null && householdPct <= houseCap + 1e-9) {

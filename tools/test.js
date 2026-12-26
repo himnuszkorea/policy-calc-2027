@@ -96,6 +96,8 @@
   eq('2027 우대형은 소득요건 유지(총급여 4,000만 → 6%)', ys27({ type: 'sme', annualSalary: 40000000 }).contributionRate, 6);
   eq('2027 소상공인 매출 8,000만 → 15%', ys27({ type: 'smallBiz', revenue: 80000000 }).contributionRate, 15);
   eq('2027 중소기업 신규 취업·총급여 5,000만 → 15%', ys27({ type: 'smeNew', annualSalary: 50000000 }).contributionRate, 15);
+  eq('2027 중소기업 재직·총급여 0원 → 우대형 아님(6%)', ys27({ type: 'sme', annualSalary: 0 }).contributionRate, 6);
+  eq('2027 소상공인·연매출 0원 → 우대형 아님(6%)', ys27({ type: 'smallBiz', revenue: 0 }).contributionRate, 6);
 
   var ys27Local = ys27({ type: 'localSme' });
   eq('2027 지방 중소기업 트랙 25%', ys27Local.contributionRate, 25);
